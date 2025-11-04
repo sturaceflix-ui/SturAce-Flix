@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SturAce Flix Email OTP</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("uZt20xqBSzW2aeRjU"); // Your Public Key
+    })();
+
+    let generatedOTP;
+
+    function sendOTP() {
+      const email = document.getElementById("email").value;
+      const name = document.getElementById("name").value;
+      generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+      emailjs.send("service_tgdjzg9", "template_e7xq84w", {
+        to_name: name,
+        to_email: email,
+        code: generatedOTP
+      }).then(function(response) {
+        alert("OTP sent to " + email);
+      }, function(error) {
+        alert("Failed to send OTP: " + JSON.stringify(error));
+      });
+    }
+
+    function verifyOTP() {
+      const entered = document.getElementById("otp").value;
+      if (parseInt(entered) === generatedOTP) {
+        alert("✅ OTP Verified. Welcome to SturAce Flix!");
+      } else {
+        alert("❌ Incorrect OTP. Try again.");
+      }
+    }
+  </script>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px;">
+<h2>🎬 SturAce Flix Email Verification</h2>
+  
+  <input type="text" id="name" placeholder="Your Name" required><br><br>
+  <input type="email" id="email" placeholder="Your Email" required><br><br>
+  <button onclick="sendOTP()">Send OTP</button><br><br>
+
+  <input type="text" id="otp" placeholder="Enter OTP"><br><br>
+  <button onclick="verifyOTP()">Verify OTP</button>
+</body>
+</html>

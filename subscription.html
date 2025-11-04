@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Plans - SturAce Flix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e50914;
+            --dark: #141414;
+            --light: #ffffff;
+            --gray: #808080;
+            --dark-gray: #2f2f2f;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(20, 20, 20, 0.9);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--light);
+        }
+
+        .back-btn {
+            background: none;
+            border: 1px solid var(--gray);
+            color: var(--light);
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--dark-gray);
+        }
+
+        .subscription-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .plan-card {
+            background: var(--dark-gray);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .plan-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .plan-period {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .subscribe-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .subscribe-btn:hover {
+            background: #f40612;
+            transform: translateY(-2px);
+        }
+
+        .features-comparison {
+            background: var(--dark-gray);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .comparison-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-table th {
+            color: var(--gray);
+            font-weight: normal;
+        }
+
+        .feature-name {
+            font-weight: 600;
+        }
+
+        .feature-check {
+            color: #4CAF50;
+            text-align: center;
+        }
+
+        .feature-cross {
+            color: var(--primary);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-card.popular {
+                transform: none;
+            }
+
+            header {
+                padding: 15px 20px;
+            }
+
+            .subscription-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="dashboard.html" class="logo">SturAce<span>Flix</span></a>
+        <button class="back-btn" onclick="window.history.back()">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </button>
+    </header>
+
+    <div class="subscription-container">
+        <h1 class="page-title">Choose Your Plan</h1>
+        <p class="page-subtitle">Select the perfect plan for your streaming needs</p>
+
+        <div class="plans-grid">
+            <div class="plan-card">
+                <div class="plan-name">Basic</div>
+                <div class="plan-price">$0<span class="plan-period">/month</span></div>
+                <ul class="plan-features">
+                    <li>✓ Limited Movie Access (25+ titles)</li>
+                    <li>✓ Basic TV Shows (5+ series)</li>
+                    <li>✓ 720p Streaming Quality</li>
+                    <li>✗ No Live TV</li>
+                    <li>✗ No Downloads</li>
+                    <li>✗ Limited New Releases</li>
+                </ul>
+                <button class="subscribe-btn" onclick="selectPlan('basic')">
+                    Continue Free
+                </button>
+            </div>
+
+            <div class="plan-card popular">
+                <div class="popular-badge">MOST POPULAR</div>
+                <div class="plan-name">Premium</div>
+                <div class="plan-price">$3.99<span class="plan-period">/3 months</span></div>
+                <ul class="plan-features">
+                    <li>✓ Unlimited Movies (1,250+ titles)</li>
+                    <li>✓ All TV Shows (580+ series)</li>
+                    <li>✓ 4K Ultra HD Quality</li>
+                    <li>✓ Live TV Channels (85+)</li>
+                    <li>✓ Download & Watch Offline</li>
+                    <li>✓ All New Releases</li>
+                    <li>✓ No Ads Ever</li>
+                </ul>
+                <button class="subscribe-btn" onclick="selectPlan('premium')">
+                    Get Premium
+                </button>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-name">Annual</div>
+                <div class="plan-price">$12.99<span class="plan-period">/year</span></div>
+                <ul class="plan-features">
+                    <li>✓ Everything in Premium</li>
+                    <li>✓ Save 20% vs Monthly</li>
+                    <li>✓ Priority Customer Support</li>
+                    <li>✓ Early Access to New Features</li>
+                    <li>✓ Exclusive Content</li>
+                </ul>
+                <button class="subscribe-btn" onclick="selectPlan('annual')">
+                    Save 20%
+                </button>
+            </div>
+        </div>
+
+        <div class="features-comparison">
+            <h2 class="comparison-title">Plan Comparison</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th class="feature-name">Feature</th>
+                    <th>Basic</th>
+                    <th>Premium</th>
+                    <th>Annual</th>
+                </tr>
+                <tr>
+                    <td class="feature-name">Monthly Price</td>
+                    <td>$0</td>
+                    <td>$1.33</td>
+                    <td>$1.08</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Video Quality</td>
+                    <td>720p</td>
+                    <td>4K Ultra HD</td>
+                    <td>4K Ultra HD</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Simultaneous Streams</td>
+                    <td>1</td>
+                    <td>4</td>
+                    <td>6</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Offline Downloads</td>
+                    <td class="feature-cross">✗</td>
+                    <td class="feature-check">✓</td>
+                    <td class="feature-check">✓</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Live TV</td>
+                    <td class="feature-cross">✗</td>
+                    <td class="feature-check">✓</td>
+                    <td class="feature-check">✓</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Ad-free</td>
+                    <td class="feature-cross">✗</td>
+                    <td class="feature-check">✓</td>
+                    <td class="feature-check">✓</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function selectPlan(plan) {
+            // Get current user data
+            const currentUser = JSON.parse(localStorage.getItem('sturaceFlixCurrentUser')) || {
+                name: 'Guest User',
+                email: 'guest@sturaceflix.com',
+                plan: 'guest'
+            };
+
+            if (plan === 'basic') {
+                currentUser.plan = 'basic';
+                localStorage.setItem('sturaceFlixCurrentUser', JSON.stringify(currentUser));
+                alert('You are now on the Basic plan!');
+                window.location.href = 'dashboard.html';
+            } else {
+                // For premium plans, simulate payment process
+                const planName = plan === 'premium' ? 'Premium (3 months)' : 'Annual';
+                const amount = plan === 'premium' ? '$3.99' : '$12.99';
+                
+                if (confirm(`You selected the ${planName} plan for ${amount}. Proceed to payment?`)) {
+                    // Simulate successful payment
+                    currentUser.plan = 'premium';
+                    currentUser.subscriptionEnd = new Date(Date.now() + (plan === 'premium' ? 90 * 24 * 60 * 60 * 1000 : 365 * 24 * 60 * 60 * 1000)).toISOString();
+                    localStorage.setItem('sturaceFlixCurrentUser', JSON.stringify(currentUser));
+                    
+                    alert('Payment successful! Welcome to SturAce Flix Premium!');
+                    window.location.href = 'dashboard.html';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

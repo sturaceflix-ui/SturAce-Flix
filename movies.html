@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - SturAce Flix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e50914;
+            --dark: #141414;
+            --light: #ffffff;
+            --gray: #808080;
+            --dark-gray: #2f2f2f;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(20, 20, 20, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box input {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--gray);
+            padding: 10px 15px;
+            border-radius: 20px;
+            color: var(--light);
+            width: 300px;
+        }
+
+        .profile-pic {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .movies-container {
+            padding: 40px 50px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--dark-gray);
+            border: 1px solid var(--gray);
+            color: var(--light);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .movie-card {
+            background: var(--dark-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, #ffd700, #ff6b00);
+            color: var(--dark);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .load-more {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .load-more-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .load-more-btn:hover {
+            background: #f40612;
+            transform: translateY(-2px);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--dark);
+            border-top: 1px solid var(--gray);
+            z-index: 99;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--gray);
+        }
+
+        .nav-item.active {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+
+        .nav-text {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .search-box input {
+                width: 200px;
+            }
+
+            .movies-container {
+                padding: 20px;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .movie-card img {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="dashboard.html" class="logo">SturAce<span>Flix</span></a>
+        <div class="nav-links">
+            <a href="dashboard.html">Home</a>
+            <a href="movies.html" class="active">Movies</a>
+            <a href="tv-shows.html">TV Shows</a>
+            <a href="live-stream.html">Live TV</a>
+        </div>
+        <div class="user-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search movies...">
+            </div>
+            <a href="profile.html" class="profile-pic" id="userInitial">U</a>
+        </div>
+    </header>
+
+    <div class="movies-container">
+        <div class="page-header">
+            <h1 class="page-title">All Movies</h1>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="action">Action</button>
+            <button class="filter-btn" data-filter="comedy">Comedy</button>
+            <button class="filter-btn" data-filter="drama">Drama</button>
+            <button class="filter-btn" data-filter="sci-fi">Sci-Fi</button>
+            <button class="filter-btn" data-filter="horror">Horror</button>
+            <button class="filter-btn" data-filter="romance">Romance</button>
+        </div>
+
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Movies will be loaded dynamically -->
+        </div>
+
+        <div class="load-more">
+            <button class="load-more-btn" id="loadMoreBtn">Load More Movies</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home nav-icon"></i>
+                <span class="nav-text">Home</span>
+            </a>
+            <a href="movies.html" class="nav-item active">
+                <i class="fas fa-film nav-icon"></i>
+                <span class="nav-text">Movies</span>
+            </a>
+            <a href="tv-shows.html" class="nav-item">
+                <i class="fas fa-tv nav-icon"></i>
+                <span class="nav-text">TV Shows</span>
+            </a>
+            <a href="live-stream.html" class="nav-item">
+                <i class="fas fa-broadcast-tower nav-icon"></i>
+                <span class="nav-text">Live</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user nav-icon"></i>
+                <span class="nav-text">Profile</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        const moviesData = [
+            { title: "The Last Frontier", year: "2023", genre: "sci-fi", image: "https://images.unsplash.com/photo-1489599809505-f3f9c13342d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: false },
+            { title: "Shadow Hunters", year: "2022", genre: "action", image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: false },
+            { title: "Midnight Run", year: "2021", genre: "comedy", image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: true },
+            { title: "The Last Stand", year: "2023", genre: "action", image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: false },
+            { title: "Cosmic Journey", year: "2020", genre: "sci-fi", image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: true },
+            { title: "Lost in Time", year: "2019", genre: "drama", image: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: false },
+            { title: "Dark Secrets", year: "2022", genre: "horror", image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: true },
+            { title: "Rising Storm", year: "2021", genre: "action", image: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: false },
+            { title: "Eternal Love", year: "2020", genre: "romance", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: true },
+            { title: "Quantum Legacy", year: "2025", genre: "sci-fi", image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: true },
+            { title: "Neo-Tokyo", year: "2025", genre: "sci-fi", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: true },
+            { title: "Solar Flare", year: "2024", genre: "action", image: "https://images.unsplash.com/photo-1478720568477-b2709ad0e97a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", premium: true }
+        ];
+
+        let currentUser = null;
+        let isGuest = false;
+        let currentFilter = 'all';
+        let displayedMovies = 8;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            loadMovies();
+            setupFilters();
+            setupSearch();
+        });
+
+        function loadUserData() {
+            const savedUser = localStorage.getItem('sturaceFlixCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isGuest = currentUser.plan === 'guest';
+                document.getElementById('userInitial').textContent = currentUser.avatar || 'U';
+            } else {
+                isGuest = true;
+                document.getElementById('userInitial').textContent = 'G';
+            }
+        }
+
+        function loadMovies() {
+            const moviesGrid = document.getElementById('moviesGrid');
+            moviesGrid.innerHTML = '';
+
+            const filteredMovies = moviesData.filter(movie => {
+                if (currentFilter === 'all') return true;
+                return movie.genre === currentFilter;
+            });
+
+            const moviesToShow = filteredMovies.slice(0, displayedMovies);
+
+            moviesToShow.forEach(movie => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card';
+                
+                movieCard.innerHTML = `
+                    <img src="${movie.image}" alt="${movie.title}">
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-meta">
+                            <span>${movie.year}</span>
+                            <span>${movie.genre}</span>
+                        </div>
+                    </div>
+                    ${movie.premium ? '<div class="premium-badge">PREMIUM</div>' : ''}
+                `;
+
+                movieCard.addEventListener('click', function() {
+                    if (movie.premium && isGuest) {
+                        alert('This movie requires a premium subscription. Please upgrade to watch.');
+                        window.location.href = 'subscription.html';
+                    } else {
+                        // In a real app, this would play the movie
+                        alert(`Now playing: ${movie.title}`);
+                    }
+                });
+
+                moviesGrid.appendChild(movieCard);
+            });
+
+            // Show/hide load more button
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            loadMoreBtn.style.display = displayedMovies >= filteredMovies.length ? 'none' : 'block';
+        }
+
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    currentFilter = this.dataset.filter;
+                    displayedMovies = 8;
+                    loadMovies();
+                });
+            });
+        }
+
+        function setupSearch() {
+            const searchInput = document.querySelector('.search-box input');
+            searchInput.addEventListener('input', function() {
+                // Simple search implementation
+                const searchTerm = this.value.toLowerCase();
+                const allMovies = document.querySelectorAll('.movie-card');
+                
+                allMovies.forEach(card => {
+                    const title = card.querySelector('.movie-title').textContent.toLowerCase();
+                    if (title.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Load more functionality
+        document.getElementById('loadMoreBtn').addEventListener('click', function() {
+            displayedMovies += 4;
+            loadMovies();
+        });
+    </script>
+</body>
+</html>

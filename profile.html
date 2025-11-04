@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - SturAce Flix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e50914;
+            --dark: #141414;
+            --light: #ffffff;
+            --gray: #808080;
+            --dark-gray: #2f2f2f;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(20, 20, 20, 0.9);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--light);
+        }
+
+        .back-btn {
+            background: none;
+            border: 1px solid var(--gray);
+            color: var(--light);
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--dark-gray);
+        }
+
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 20px;
+            border: 4px solid var(--light);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-email {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--dark-gray);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .profile-sections {
+            display: grid;
+            gap: 20px;
+        }
+
+        .section-card {
+            background: var(--dark-gray);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-label {
+            color: var(--gray);
+        }
+
+        .info-value {
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .action-btn.secondary {
+            background: var(--dark-gray);
+            border: 1px solid var(--gray);
+        }
+
+        .action-btn:hover {
+            background: #f40612;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.secondary:hover {
+            background: #3a3a3a;
+        }
+
+        .subscription-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 25px;
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+            width: fit-content;
+        }
+
+        .subscription-status.premium {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .profile-container {
+                padding: 20px;
+            }
+
+            .profile-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="dashboard.html" class="logo">SturAce<span>Flix</span></a>
+        <button class="back-btn" onclick="window.history.back()">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">U</div>
+            <h1 class="profile-name" id="profileName">User Name</h1>
+            <p class="profile-email" id="profileEmail">user@example.com</p>
+            <div class="subscription-status" id="subscriptionStatus">
+                <i class="fas fa-crown"></i>
+                <span>Premium Member</span>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="moviesWatched">24</div>
+                <div class="stat-label">Movies Watched</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="hoursWatched">56</div>
+                <div class="stat-label">Hours Watched</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="favoritesCount">12</div>
+                <div class="stat-label">Favorites</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="sinceDate">2024</div>
+                <div class="stat-label">Member Since</div>
+            </div>
+        </div>
+
+        <div class="profile-sections">
+            <div class="section-card">
+                <h2 class="section-title">Account Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value" id="infoFullName">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Username</span>
+                        <span class="info-value" id="infoUsername">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email</span>
+                        <span class="info-value" id="infoEmail">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value" id="infoPhone">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Country</span>
+                        <span class="info-value" id="infoCountry">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Gender</span>
+                        <span class="info-value" id="infoGender">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title">Subscription Details</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Current Plan</span>
+                        <span class="info-value" id="infoPlan">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Billing Cycle</span>
+                        <span class="info-value" id="infoBilling">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Next Billing</span>
+                        <span class="info-value" id="infoNextBilling">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Payment Method</span>
+                        <span class="info-value" id="infoPayment">-</span>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="manageSubscription()">
+                        <i class="fas fa-crown"></i> Manage Subscription
+                    </button>
+                    <button class="action-btn secondary" onclick="updatePayment()">
+                        <i class="fas fa-credit-card"></i> Update Payment
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title">Account Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn secondary" onclick="editProfile()">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="action-btn secondary" onclick="changePassword()">
+                        <i class="fas fa-lock"></i> Change Password
+                    </button>
+                    <button class="action-btn secondary" onclick="downloadData()">
+                        <i class="fas fa-download"></i> Download Data
+                    </button>
+                    <button class="action-btn" onclick="logout()" style="background: #dc3545;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfileData();
+        });
+
+        function loadProfileData() {
+            const savedUser = localStorage.getItem('sturaceFlixCurrentUser');
+            
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                
+                // Update profile header
+                document.getElementById('profileAvatar').textContent = user.avatar || 'U';
+                document.getElementById('profileName').textContent = user.name || 'User Name';
+                document.getElementById('profileEmail').textContent = user.email || 'user@example.com';
+                
+                // Update subscription status
+                const statusElement = document.getElementById('subscriptionStatus');
+                if (user.plan === 'premium') {
+                    statusElement.innerHTML = '<i class="fas fa-crown"></i><span>Premium Member</span>';
+                    statusElement.className = 'subscription-status premium';
+                } else if (user.plan === 'basic') {
+                    statusElement.innerHTML = '<i class="fas fa-user"></i><span>Basic Member</span>';
+                    statusElement.className = 'subscription-status';
+                } else {
+                    statusElement.innerHTML = '<i class="fas fa-user"></i><span>Guest User</span>';
+                    statusElement.className = 'subscription-status';
+                }
+
+                // Update account information
+                document.getElementById('infoFullName').textContent = user.fullName || user.name || 'Not set';
+                document.getElementById('infoUsername').textContent = user.username || 'Not set';
+                document.getElementById('infoEmail').textContent = user.email || 'Not set';
+                document.getElementById('infoPhone').textContent = user.phone || 'Not set';
+                document.getElementById('infoCountry').textContent = user.country || 'Not set';
+                document.getElementById('infoGender').textContent = user.gender ? user.gender.charAt(0).toUpperCase() + user.gender.slice(1) : 'Not set';
+
+                // Update subscription details
+                document.getElementById('infoPlan').textContent = user.plan ? user.plan.charAt(0).toUpperCase() + user.plan.slice(1) : 'Guest';
+                document.getElementById('infoBilling').textContent = user.plan === 'premium' ? 'Every 3 months' : 'Free';
+                document.getElementById('infoNextBilling').textContent = user.subscriptionEnd ? new Date(user.subscriptionEnd).toLocaleDateString() : 'Never';
+                document.getElementById('infoPayment').textContent = user.plan === 'premium' ? 'Credit Card ****1234' : 'None';
+
+                // Update member since
+                if (user.createdAt) {
+                    const sinceYear = new Date(user.createdAt).getFullYear();
+                    document.getElementById('sinceDate').textContent = sinceYear;
+                }
+            } else {
+                // Guest user
+                document.getElementById('profileAvatar').textContent = 'G';
+                document.getElementById('profileName').textContent = 'Guest User';
+                document.getElementById('profileEmail').textContent = 'guest@sturaceflix.com';
+                
+                const statusElement = document.getElementById('subscriptionStatus');
+                statusElement.innerHTML = '<i class="fas fa-user"></i><span>Guest User</span>';
+                statusElement.className = 'subscription-status';
+                
+                // Set guest values
+                document.getElementById('infoPlan').textContent = 'Guest';
+                document.getElementById('infoBilling').textContent = 'Free';
+                document.getElementById('infoNextBilling').textContent = 'Never';
+                document.getElementById('infoPayment').textContent = 'None';
+            }
+        }
+
+        function manageSubscription() {
+            window.location.href = 'subscription.html';
+        }
+
+        function updatePayment() {
+            alert('Payment update feature would be implemented here.');
+        }
+
+        function editProfile() {
+            alert('Profile editing feature would be implemented here.');
+        }
+
+        function changePassword() {
+            alert('Password change feature would be implemented here.');
+        }
+
+        function downloadData() {
+            alert('Data download feature would be implemented here.');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('sturaceFlixCurrentUser');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

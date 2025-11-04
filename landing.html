@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SturAce Flix - Streaming Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Your existing landing page CSS remains the same */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e50914;
+            --dark: #141414;
+            --light: #ffffff;
+            --gray: #808080;
+            --dark-gray: #2f2f2f;
+            --semi-transparent: rgba(20, 20, 20, 0.85);
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Your existing landing page styles remain exactly the same */
+        /* ... (all your existing CSS) ... */
+    </style>
+</head>
+<body>
+    <!-- Your existing landing page HTML structure remains the same -->
+    <!-- ... (all your existing HTML) ... -->
+
+    <script>
+        // Update the login function in your landing page
+        function handleLogin() {
+            const email = loginEmail.value.trim();
+            const password = loginPassword.value;
+            
+            if (!email || !password) {
+                loginMessage.textContent = 'Please enter both email and password.';
+                loginMessage.className = 'message error-message';
+                return;
+            }
+            
+            // Check if user exists
+            if (!users[email]) {
+                loginMessage.textContent = 'No account found with this email. Please register first.';
+                loginMessage.className = 'message error-message';
+                return;
+            }
+            
+            // Check password
+            if (users[email].password !== password) {
+                loginMessage.textContent = 'Incorrect password. Please try again.';
+                loginMessage.className = 'message error-message';
+                return;
+            }
+            
+            // Successful login - Store user data and redirect
+            currentUser = users[email];
+            
+            // Store login session
+            localStorage.setItem('sturaceFlixCurrentUser', JSON.stringify(currentUser));
+            localStorage.setItem('sturaceFlixIsLoggedIn', 'true');
+            localStorage.setItem('sturaceFlixLoginTime', new Date().toISOString());
+            
+            loginMessage.textContent = 'Login successful! Redirecting to dashboard...';
+            loginMessage.className = 'message success-message';
+            
+            // Redirect to dashboard with user data
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1500);
+        }
+
+        // Update the registration success handler
+        function verifyOTP() {
+            const enteredOTP = Array.from(otpInputs).map(input => input.value).join('');
+            
+            if (enteredOTP.length !== 6) {
+                otpMessage.textContent = "Please enter the complete 6-digit OTP.";
+                otpMessage.className = 'message error-message';
+                return;
+            }
+            
+            if (parseInt(enteredOTP) === generatedOTP) {
+                // OTP verified, create the user account
+                users[pendingUser.email] = pendingUser;
+                localStorage.setItem('sturaceFlixUsers', JSON.stringify(users));
+                
+                // Auto-login after registration
+                localStorage.setItem('sturaceFlixCurrentUser', JSON.stringify(pendingUser));
+                localStorage.setItem('sturaceFlixIsLoggedIn', 'true');
+                localStorage.setItem('sturaceFlixLoginTime', new Date().toISOString());
+                
+                otpMessage.textContent = "✅ Account created successfully! Redirecting to dashboard...";
+                otpMessage.className = 'message success-message';
+                
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            } else {
+                otpMessage.textContent = "❌ Incorrect OTP. Please try again.";
+                otpMessage.className = 'message error-message';
+            }
+        }
+
+        // Your existing landing page JavaScript remains the same
+        // ... (all your existing JavaScript) ...
+    </script>
+</body>
+</html>
